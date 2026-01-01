@@ -1,0 +1,18 @@
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../repositories/auth_repository.dart';
+import '../repositories/salon_repository.dart';
+import 'supabase_provider.dart';
+
+part 'repository_providers.g.dart';
+
+@riverpod
+AuthRepository authRepository(Ref ref) {
+  final supabase = ref.watch(supabaseClientProvider);
+  return AuthRepository(supabase);
+}
+
+@riverpod
+SalonRepository salonRepository(Ref ref) {
+  final supabase = ref.watch(supabaseClientProvider);
+  return SalonRepository(supabase);
+}
