@@ -8,6 +8,8 @@ part of 'service.dart';
 
 _Service _$ServiceFromJson(Map<String, dynamic> json) => _Service(
   id: (json['id'] as num).toInt(),
+  salonId: (json['salon_id'] as num?)?.toInt(),
+  categoryId: (json['category_id'] as num?)?.toInt(),
   name: json['name'] as String,
   description: json['description'] as String?,
   price: (json['price'] as num).toDouble(),
@@ -17,6 +19,8 @@ _Service _$ServiceFromJson(Map<String, dynamic> json) => _Service(
 
 Map<String, dynamic> _$ServiceToJson(_Service instance) => <String, dynamic>{
   'id': instance.id,
+  'salon_id': instance.salonId,
+  'category_id': instance.categoryId,
   'name': instance.name,
   'description': instance.description,
   'price': instance.price,

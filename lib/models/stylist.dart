@@ -9,6 +9,7 @@ abstract class Stylist with _$Stylist {
   const factory Stylist({
     required int id,
     @JsonKey(name: 'profile_id') required String profileId,
+    @JsonKey(name: 'salon_id') int? salonId,
     String? bio,
     @Default([]) List<String> specialties,
     @Default(0.0) double rating,

@@ -31,7 +31,6 @@ class _BookingScreenState extends State<BookingScreen> {
             ElevatedButton(
               onPressed: () {
                 // TODO: Implement booking logic
-                print('Booking ${widget.service.name}');
               },
               child: const Text('Book Now'),
             ),

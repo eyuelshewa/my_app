@@ -7,6 +7,8 @@ part 'service.g.dart';
 abstract class Service with _$Service {
   const factory Service({
     required int id,
+    @JsonKey(name: 'salon_id') int? salonId,
+    @JsonKey(name: 'category_id') int? categoryId,
     required String name,
     String? description,
     required double price,

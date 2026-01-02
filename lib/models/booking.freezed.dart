@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Booking {
 
- int get id;@JsonKey(name: 'customer_id') String get customerId;@JsonKey(name: 'stylist_id') int get stylistId;@JsonKey(name: 'service_id') int get serviceId;@JsonKey(name: 'appointment_time') DateTime get appointmentTime; String get status;@JsonKey(name: 'total_price') double get totalPrice; String? get notes; Service? get service; Stylist? get stylist;
+ int get id;@JsonKey(name: 'customer_id') String get customerId;@JsonKey(name: 'salon_id') int get salonId;@JsonKey(name: 'appointment_time') DateTime get appointmentTime; String get status;@JsonKey(name: 'total_price') double get totalPrice;@JsonKey(name: 'booking_fee') double get bookingFee;@JsonKey(name: 'promo_code') String? get promoCode; String? get notes; Salon? get salon; List<BookingService> get services;
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $BookingCopyWith<Booking> get copyWith => _$BookingCopyWithImpl<Booking>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Booking&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.stylistId, stylistId) || other.stylistId == stylistId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.appointmentTime, appointmentTime) || other.appointmentTime == appointmentTime)&&(identical(other.status, status) || other.status == status)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.service, service) || other.service == service)&&(identical(other.stylist, stylist) || other.stylist == stylist));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Booking&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.salonId, salonId) || other.salonId == salonId)&&(identical(other.appointmentTime, appointmentTime) || other.appointmentTime == appointmentTime)&&(identical(other.status, status) || other.status == status)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.bookingFee, bookingFee) || other.bookingFee == bookingFee)&&(identical(other.promoCode, promoCode) || other.promoCode == promoCode)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.salon, salon) || other.salon == salon)&&const DeepCollectionEquality().equals(other.services, services));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,customerId,stylistId,serviceId,appointmentTime,status,totalPrice,notes,service,stylist);
+int get hashCode => Object.hash(runtimeType,id,customerId,salonId,appointmentTime,status,totalPrice,bookingFee,promoCode,notes,salon,const DeepCollectionEquality().hash(services));
 
 @override
 String toString() {
-  return 'Booking(id: $id, customerId: $customerId, stylistId: $stylistId, serviceId: $serviceId, appointmentTime: $appointmentTime, status: $status, totalPrice: $totalPrice, notes: $notes, service: $service, stylist: $stylist)';
+  return 'Booking(id: $id, customerId: $customerId, salonId: $salonId, appointmentTime: $appointmentTime, status: $status, totalPrice: $totalPrice, bookingFee: $bookingFee, promoCode: $promoCode, notes: $notes, salon: $salon, services: $services)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $BookingCopyWith<$Res>  {
   factory $BookingCopyWith(Booking value, $Res Function(Booking) _then) = _$BookingCopyWithImpl;
 @useResult
 $Res call({
- int id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'stylist_id') int stylistId,@JsonKey(name: 'service_id') int serviceId,@JsonKey(name: 'appointment_time') DateTime appointmentTime, String status,@JsonKey(name: 'total_price') double totalPrice, String? notes, Service? service, Stylist? stylist
+ int id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'salon_id') int salonId,@JsonKey(name: 'appointment_time') DateTime appointmentTime, String status,@JsonKey(name: 'total_price') double totalPrice,@JsonKey(name: 'booking_fee') double bookingFee,@JsonKey(name: 'promo_code') String? promoCode, String? notes, Salon? salon, List<BookingService> services
 });
 
 
-$ServiceCopyWith<$Res>? get service;$StylistCopyWith<$Res>? get stylist;
+$SalonCopyWith<$Res>? get salon;
 
 }
 /// @nodoc
@@ -65,44 +65,33 @@ class _$BookingCopyWithImpl<$Res>
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? customerId = null,Object? stylistId = null,Object? serviceId = null,Object? appointmentTime = null,Object? status = null,Object? totalPrice = null,Object? notes = freezed,Object? service = freezed,Object? stylist = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? customerId = null,Object? salonId = null,Object? appointmentTime = null,Object? status = null,Object? totalPrice = null,Object? bookingFee = null,Object? promoCode = freezed,Object? notes = freezed,Object? salon = freezed,Object? services = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,customerId: null == customerId ? _self.customerId : customerId // ignore: cast_nullable_to_non_nullable
-as String,stylistId: null == stylistId ? _self.stylistId : stylistId // ignore: cast_nullable_to_non_nullable
-as int,serviceId: null == serviceId ? _self.serviceId : serviceId // ignore: cast_nullable_to_non_nullable
+as String,salonId: null == salonId ? _self.salonId : salonId // ignore: cast_nullable_to_non_nullable
 as int,appointmentTime: null == appointmentTime ? _self.appointmentTime : appointmentTime // ignore: cast_nullable_to_non_nullable
 as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,totalPrice: null == totalPrice ? _self.totalPrice : totalPrice // ignore: cast_nullable_to_non_nullable
-as double,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,service: freezed == service ? _self.service : service // ignore: cast_nullable_to_non_nullable
-as Service?,stylist: freezed == stylist ? _self.stylist : stylist // ignore: cast_nullable_to_non_nullable
-as Stylist?,
+as double,bookingFee: null == bookingFee ? _self.bookingFee : bookingFee // ignore: cast_nullable_to_non_nullable
+as double,promoCode: freezed == promoCode ? _self.promoCode : promoCode // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,salon: freezed == salon ? _self.salon : salon // ignore: cast_nullable_to_non_nullable
+as Salon?,services: null == services ? _self.services : services // ignore: cast_nullable_to_non_nullable
+as List<BookingService>,
   ));
 }
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$ServiceCopyWith<$Res>? get service {
-    if (_self.service == null) {
+$SalonCopyWith<$Res>? get salon {
+    if (_self.salon == null) {
     return null;
   }
 
-  return $ServiceCopyWith<$Res>(_self.service!, (value) {
-    return _then(_self.copyWith(service: value));
-  });
-}/// Create a copy of Booking
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StylistCopyWith<$Res>? get stylist {
-    if (_self.stylist == null) {
-    return null;
-  }
-
-  return $StylistCopyWith<$Res>(_self.stylist!, (value) {
-    return _then(_self.copyWith(stylist: value));
+  return $SalonCopyWith<$Res>(_self.salon!, (value) {
+    return _then(_self.copyWith(salon: value));
   });
 }
 }
@@ -186,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'stylist_id')  int stylistId, @JsonKey(name: 'service_id')  int serviceId, @JsonKey(name: 'appointment_time')  DateTime appointmentTime,  String status, @JsonKey(name: 'total_price')  double totalPrice,  String? notes,  Service? service,  Stylist? stylist)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'salon_id')  int salonId, @JsonKey(name: 'appointment_time')  DateTime appointmentTime,  String status, @JsonKey(name: 'total_price')  double totalPrice, @JsonKey(name: 'booking_fee')  double bookingFee, @JsonKey(name: 'promo_code')  String? promoCode,  String? notes,  Salon? salon,  List<BookingService> services)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Booking() when $default != null:
-return $default(_that.id,_that.customerId,_that.stylistId,_that.serviceId,_that.appointmentTime,_that.status,_that.totalPrice,_that.notes,_that.service,_that.stylist);case _:
+return $default(_that.id,_that.customerId,_that.salonId,_that.appointmentTime,_that.status,_that.totalPrice,_that.bookingFee,_that.promoCode,_that.notes,_that.salon,_that.services);case _:
   return orElse();
 
 }
@@ -207,10 +196,10 @@ return $default(_that.id,_that.customerId,_that.stylistId,_that.serviceId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'stylist_id')  int stylistId, @JsonKey(name: 'service_id')  int serviceId, @JsonKey(name: 'appointment_time')  DateTime appointmentTime,  String status, @JsonKey(name: 'total_price')  double totalPrice,  String? notes,  Service? service,  Stylist? stylist)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'salon_id')  int salonId, @JsonKey(name: 'appointment_time')  DateTime appointmentTime,  String status, @JsonKey(name: 'total_price')  double totalPrice, @JsonKey(name: 'booking_fee')  double bookingFee, @JsonKey(name: 'promo_code')  String? promoCode,  String? notes,  Salon? salon,  List<BookingService> services)  $default,) {final _that = this;
 switch (_that) {
 case _Booking():
-return $default(_that.id,_that.customerId,_that.stylistId,_that.serviceId,_that.appointmentTime,_that.status,_that.totalPrice,_that.notes,_that.service,_that.stylist);case _:
+return $default(_that.id,_that.customerId,_that.salonId,_that.appointmentTime,_that.status,_that.totalPrice,_that.bookingFee,_that.promoCode,_that.notes,_that.salon,_that.services);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -227,10 +216,10 @@ return $default(_that.id,_that.customerId,_that.stylistId,_that.serviceId,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'stylist_id')  int stylistId, @JsonKey(name: 'service_id')  int serviceId, @JsonKey(name: 'appointment_time')  DateTime appointmentTime,  String status, @JsonKey(name: 'total_price')  double totalPrice,  String? notes,  Service? service,  Stylist? stylist)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'salon_id')  int salonId, @JsonKey(name: 'appointment_time')  DateTime appointmentTime,  String status, @JsonKey(name: 'total_price')  double totalPrice, @JsonKey(name: 'booking_fee')  double bookingFee, @JsonKey(name: 'promo_code')  String? promoCode,  String? notes,  Salon? salon,  List<BookingService> services)?  $default,) {final _that = this;
 switch (_that) {
 case _Booking() when $default != null:
-return $default(_that.id,_that.customerId,_that.stylistId,_that.serviceId,_that.appointmentTime,_that.status,_that.totalPrice,_that.notes,_that.service,_that.stylist);case _:
+return $default(_that.id,_that.customerId,_that.salonId,_that.appointmentTime,_that.status,_that.totalPrice,_that.bookingFee,_that.promoCode,_that.notes,_that.salon,_that.services);case _:
   return null;
 
 }
@@ -242,19 +231,26 @@ return $default(_that.id,_that.customerId,_that.stylistId,_that.serviceId,_that.
 @JsonSerializable()
 
 class _Booking implements Booking {
-  const _Booking({required this.id, @JsonKey(name: 'customer_id') required this.customerId, @JsonKey(name: 'stylist_id') required this.stylistId, @JsonKey(name: 'service_id') required this.serviceId, @JsonKey(name: 'appointment_time') required this.appointmentTime, this.status = 'pending', @JsonKey(name: 'total_price') required this.totalPrice, this.notes, this.service, this.stylist});
+  const _Booking({required this.id, @JsonKey(name: 'customer_id') required this.customerId, @JsonKey(name: 'salon_id') required this.salonId, @JsonKey(name: 'appointment_time') required this.appointmentTime, this.status = 'pending', @JsonKey(name: 'total_price') required this.totalPrice, @JsonKey(name: 'booking_fee') this.bookingFee = 0.0, @JsonKey(name: 'promo_code') this.promoCode, this.notes, this.salon, final  List<BookingService> services = const []}): _services = services;
   factory _Booking.fromJson(Map<String, dynamic> json) => _$BookingFromJson(json);
 
 @override final  int id;
 @override@JsonKey(name: 'customer_id') final  String customerId;
-@override@JsonKey(name: 'stylist_id') final  int stylistId;
-@override@JsonKey(name: 'service_id') final  int serviceId;
+@override@JsonKey(name: 'salon_id') final  int salonId;
 @override@JsonKey(name: 'appointment_time') final  DateTime appointmentTime;
 @override@JsonKey() final  String status;
 @override@JsonKey(name: 'total_price') final  double totalPrice;
+@override@JsonKey(name: 'booking_fee') final  double bookingFee;
+@override@JsonKey(name: 'promo_code') final  String? promoCode;
 @override final  String? notes;
-@override final  Service? service;
-@override final  Stylist? stylist;
+@override final  Salon? salon;
+ final  List<BookingService> _services;
+@override@JsonKey() List<BookingService> get services {
+  if (_services is EqualUnmodifiableListView) return _services;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_services);
+}
+
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
@@ -269,16 +265,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Booking&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.stylistId, stylistId) || other.stylistId == stylistId)&&(identical(other.serviceId, serviceId) || other.serviceId == serviceId)&&(identical(other.appointmentTime, appointmentTime) || other.appointmentTime == appointmentTime)&&(identical(other.status, status) || other.status == status)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.service, service) || other.service == service)&&(identical(other.stylist, stylist) || other.stylist == stylist));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Booking&&(identical(other.id, id) || other.id == id)&&(identical(other.customerId, customerId) || other.customerId == customerId)&&(identical(other.salonId, salonId) || other.salonId == salonId)&&(identical(other.appointmentTime, appointmentTime) || other.appointmentTime == appointmentTime)&&(identical(other.status, status) || other.status == status)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.bookingFee, bookingFee) || other.bookingFee == bookingFee)&&(identical(other.promoCode, promoCode) || other.promoCode == promoCode)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.salon, salon) || other.salon == salon)&&const DeepCollectionEquality().equals(other._services, _services));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,customerId,stylistId,serviceId,appointmentTime,status,totalPrice,notes,service,stylist);
+int get hashCode => Object.hash(runtimeType,id,customerId,salonId,appointmentTime,status,totalPrice,bookingFee,promoCode,notes,salon,const DeepCollectionEquality().hash(_services));
 
 @override
 String toString() {
-  return 'Booking(id: $id, customerId: $customerId, stylistId: $stylistId, serviceId: $serviceId, appointmentTime: $appointmentTime, status: $status, totalPrice: $totalPrice, notes: $notes, service: $service, stylist: $stylist)';
+  return 'Booking(id: $id, customerId: $customerId, salonId: $salonId, appointmentTime: $appointmentTime, status: $status, totalPrice: $totalPrice, bookingFee: $bookingFee, promoCode: $promoCode, notes: $notes, salon: $salon, services: $services)';
 }
 
 
@@ -289,11 +285,11 @@ abstract mixin class _$BookingCopyWith<$Res> implements $BookingCopyWith<$Res> {
   factory _$BookingCopyWith(_Booking value, $Res Function(_Booking) _then) = __$BookingCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'stylist_id') int stylistId,@JsonKey(name: 'service_id') int serviceId,@JsonKey(name: 'appointment_time') DateTime appointmentTime, String status,@JsonKey(name: 'total_price') double totalPrice, String? notes, Service? service, Stylist? stylist
+ int id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'salon_id') int salonId,@JsonKey(name: 'appointment_time') DateTime appointmentTime, String status,@JsonKey(name: 'total_price') double totalPrice,@JsonKey(name: 'booking_fee') double bookingFee,@JsonKey(name: 'promo_code') String? promoCode, String? notes, Salon? salon, List<BookingService> services
 });
 
 
-@override $ServiceCopyWith<$Res>? get service;@override $StylistCopyWith<$Res>? get stylist;
+@override $SalonCopyWith<$Res>? get salon;
 
 }
 /// @nodoc
@@ -306,19 +302,20 @@ class __$BookingCopyWithImpl<$Res>
 
 /// Create a copy of Booking
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? customerId = null,Object? stylistId = null,Object? serviceId = null,Object? appointmentTime = null,Object? status = null,Object? totalPrice = null,Object? notes = freezed,Object? service = freezed,Object? stylist = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? customerId = null,Object? salonId = null,Object? appointmentTime = null,Object? status = null,Object? totalPrice = null,Object? bookingFee = null,Object? promoCode = freezed,Object? notes = freezed,Object? salon = freezed,Object? services = null,}) {
   return _then(_Booking(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,customerId: null == customerId ? _self.customerId : customerId // ignore: cast_nullable_to_non_nullable
-as String,stylistId: null == stylistId ? _self.stylistId : stylistId // ignore: cast_nullable_to_non_nullable
-as int,serviceId: null == serviceId ? _self.serviceId : serviceId // ignore: cast_nullable_to_non_nullable
+as String,salonId: null == salonId ? _self.salonId : salonId // ignore: cast_nullable_to_non_nullable
 as int,appointmentTime: null == appointmentTime ? _self.appointmentTime : appointmentTime // ignore: cast_nullable_to_non_nullable
 as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,totalPrice: null == totalPrice ? _self.totalPrice : totalPrice // ignore: cast_nullable_to_non_nullable
-as double,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,service: freezed == service ? _self.service : service // ignore: cast_nullable_to_non_nullable
-as Service?,stylist: freezed == stylist ? _self.stylist : stylist // ignore: cast_nullable_to_non_nullable
-as Stylist?,
+as double,bookingFee: null == bookingFee ? _self.bookingFee : bookingFee // ignore: cast_nullable_to_non_nullable
+as double,promoCode: freezed == promoCode ? _self.promoCode : promoCode // ignore: cast_nullable_to_non_nullable
+as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,salon: freezed == salon ? _self.salon : salon // ignore: cast_nullable_to_non_nullable
+as Salon?,services: null == services ? _self._services : services // ignore: cast_nullable_to_non_nullable
+as List<BookingService>,
   ));
 }
 
@@ -326,25 +323,13 @@ as Stylist?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$ServiceCopyWith<$Res>? get service {
-    if (_self.service == null) {
+$SalonCopyWith<$Res>? get salon {
+    if (_self.salon == null) {
     return null;
   }
 
-  return $ServiceCopyWith<$Res>(_self.service!, (value) {
-    return _then(_self.copyWith(service: value));
-  });
-}/// Create a copy of Booking
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StylistCopyWith<$Res>? get stylist {
-    if (_self.stylist == null) {
-    return null;
-  }
-
-  return $StylistCopyWith<$Res>(_self.stylist!, (value) {
-    return _then(_self.copyWith(stylist: value));
+  return $SalonCopyWith<$Res>(_self.salon!, (value) {
+    return _then(_self.copyWith(salon: value));
   });
 }
 }

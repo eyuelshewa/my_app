@@ -10,6 +10,7 @@ abstract class Profile with _$Profile {
     @JsonKey(name: 'full_name') required String fullName,
     @JsonKey(name: 'avatar_url') String? avatarUrl,
     @Default('customer') String role,
+    @JsonKey(name: 'loyalty_points') @Default(0) int loyaltyPoints,
     @JsonKey(name: 'created_at') DateTime? createdAt,
   }) = _Profile;
 

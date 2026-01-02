@@ -9,6 +9,7 @@ part of 'stylist.dart';
 _Stylist _$StylistFromJson(Map<String, dynamic> json) => _Stylist(
   id: (json['id'] as num).toInt(),
   profileId: json['profile_id'] as String,
+  salonId: (json['salon_id'] as num?)?.toInt(),
   bio: json['bio'] as String?,
   specialties:
       (json['specialties'] as List<dynamic>?)
@@ -25,6 +26,7 @@ _Stylist _$StylistFromJson(Map<String, dynamic> json) => _Stylist(
 Map<String, dynamic> _$StylistToJson(_Stylist instance) => <String, dynamic>{
   'id': instance.id,
   'profile_id': instance.profileId,
+  'salon_id': instance.salonId,
   'bio': instance.bio,
   'specialties': instance.specialties,
   'rating': instance.rating,

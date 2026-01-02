@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Stylist {
 
- int get id;@JsonKey(name: 'profile_id') String get profileId; String? get bio; List<String> get specialties; double get rating;@JsonKey(name: 'is_available') bool get isAvailable; Profile? get profile;
+ int get id;@JsonKey(name: 'profile_id') String get profileId;@JsonKey(name: 'salon_id') int? get salonId; String? get bio; List<String> get specialties; double get rating;@JsonKey(name: 'is_available') bool get isAvailable; Profile? get profile;
 /// Create a copy of Stylist
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $StylistCopyWith<Stylist> get copyWith => _$StylistCopyWithImpl<Stylist>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Stylist&&(identical(other.id, id) || other.id == id)&&(identical(other.profileId, profileId) || other.profileId == profileId)&&(identical(other.bio, bio) || other.bio == bio)&&const DeepCollectionEquality().equals(other.specialties, specialties)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.profile, profile) || other.profile == profile));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Stylist&&(identical(other.id, id) || other.id == id)&&(identical(other.profileId, profileId) || other.profileId == profileId)&&(identical(other.salonId, salonId) || other.salonId == salonId)&&(identical(other.bio, bio) || other.bio == bio)&&const DeepCollectionEquality().equals(other.specialties, specialties)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.profile, profile) || other.profile == profile));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,profileId,bio,const DeepCollectionEquality().hash(specialties),rating,isAvailable,profile);
+int get hashCode => Object.hash(runtimeType,id,profileId,salonId,bio,const DeepCollectionEquality().hash(specialties),rating,isAvailable,profile);
 
 @override
 String toString() {
-  return 'Stylist(id: $id, profileId: $profileId, bio: $bio, specialties: $specialties, rating: $rating, isAvailable: $isAvailable, profile: $profile)';
+  return 'Stylist(id: $id, profileId: $profileId, salonId: $salonId, bio: $bio, specialties: $specialties, rating: $rating, isAvailable: $isAvailable, profile: $profile)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $StylistCopyWith<$Res>  {
   factory $StylistCopyWith(Stylist value, $Res Function(Stylist) _then) = _$StylistCopyWithImpl;
 @useResult
 $Res call({
- int id,@JsonKey(name: 'profile_id') String profileId, String? bio, List<String> specialties, double rating,@JsonKey(name: 'is_available') bool isAvailable, Profile? profile
+ int id,@JsonKey(name: 'profile_id') String profileId,@JsonKey(name: 'salon_id') int? salonId, String? bio, List<String> specialties, double rating,@JsonKey(name: 'is_available') bool isAvailable, Profile? profile
 });
 
 
@@ -65,11 +65,12 @@ class _$StylistCopyWithImpl<$Res>
 
 /// Create a copy of Stylist
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? profileId = null,Object? bio = freezed,Object? specialties = null,Object? rating = null,Object? isAvailable = null,Object? profile = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? profileId = null,Object? salonId = freezed,Object? bio = freezed,Object? specialties = null,Object? rating = null,Object? isAvailable = null,Object? profile = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,profileId: null == profileId ? _self.profileId : profileId // ignore: cast_nullable_to_non_nullable
-as String,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String,salonId: freezed == salonId ? _self.salonId : salonId // ignore: cast_nullable_to_non_nullable
+as int?,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
 as String?,specialties: null == specialties ? _self.specialties : specialties // ignore: cast_nullable_to_non_nullable
 as List<String>,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
 as double,isAvailable: null == isAvailable ? _self.isAvailable : isAvailable // ignore: cast_nullable_to_non_nullable
@@ -171,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'profile_id')  String profileId,  String? bio,  List<String> specialties,  double rating, @JsonKey(name: 'is_available')  bool isAvailable,  Profile? profile)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'profile_id')  String profileId, @JsonKey(name: 'salon_id')  int? salonId,  String? bio,  List<String> specialties,  double rating, @JsonKey(name: 'is_available')  bool isAvailable,  Profile? profile)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Stylist() when $default != null:
-return $default(_that.id,_that.profileId,_that.bio,_that.specialties,_that.rating,_that.isAvailable,_that.profile);case _:
+return $default(_that.id,_that.profileId,_that.salonId,_that.bio,_that.specialties,_that.rating,_that.isAvailable,_that.profile);case _:
   return orElse();
 
 }
@@ -192,10 +193,10 @@ return $default(_that.id,_that.profileId,_that.bio,_that.specialties,_that.ratin
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'profile_id')  String profileId,  String? bio,  List<String> specialties,  double rating, @JsonKey(name: 'is_available')  bool isAvailable,  Profile? profile)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'profile_id')  String profileId, @JsonKey(name: 'salon_id')  int? salonId,  String? bio,  List<String> specialties,  double rating, @JsonKey(name: 'is_available')  bool isAvailable,  Profile? profile)  $default,) {final _that = this;
 switch (_that) {
 case _Stylist():
-return $default(_that.id,_that.profileId,_that.bio,_that.specialties,_that.rating,_that.isAvailable,_that.profile);case _:
+return $default(_that.id,_that.profileId,_that.salonId,_that.bio,_that.specialties,_that.rating,_that.isAvailable,_that.profile);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +213,10 @@ return $default(_that.id,_that.profileId,_that.bio,_that.specialties,_that.ratin
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'profile_id')  String profileId,  String? bio,  List<String> specialties,  double rating, @JsonKey(name: 'is_available')  bool isAvailable,  Profile? profile)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'profile_id')  String profileId, @JsonKey(name: 'salon_id')  int? salonId,  String? bio,  List<String> specialties,  double rating, @JsonKey(name: 'is_available')  bool isAvailable,  Profile? profile)?  $default,) {final _that = this;
 switch (_that) {
 case _Stylist() when $default != null:
-return $default(_that.id,_that.profileId,_that.bio,_that.specialties,_that.rating,_that.isAvailable,_that.profile);case _:
+return $default(_that.id,_that.profileId,_that.salonId,_that.bio,_that.specialties,_that.rating,_that.isAvailable,_that.profile);case _:
   return null;
 
 }
@@ -227,11 +228,12 @@ return $default(_that.id,_that.profileId,_that.bio,_that.specialties,_that.ratin
 @JsonSerializable()
 
 class _Stylist implements Stylist {
-  const _Stylist({required this.id, @JsonKey(name: 'profile_id') required this.profileId, this.bio, final  List<String> specialties = const [], this.rating = 0.0, @JsonKey(name: 'is_available') this.isAvailable = true, this.profile}): _specialties = specialties;
+  const _Stylist({required this.id, @JsonKey(name: 'profile_id') required this.profileId, @JsonKey(name: 'salon_id') this.salonId, this.bio, final  List<String> specialties = const [], this.rating = 0.0, @JsonKey(name: 'is_available') this.isAvailable = true, this.profile}): _specialties = specialties;
   factory _Stylist.fromJson(Map<String, dynamic> json) => _$StylistFromJson(json);
 
 @override final  int id;
 @override@JsonKey(name: 'profile_id') final  String profileId;
+@override@JsonKey(name: 'salon_id') final  int? salonId;
 @override final  String? bio;
  final  List<String> _specialties;
 @override@JsonKey() List<String> get specialties {
@@ -257,16 +259,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Stylist&&(identical(other.id, id) || other.id == id)&&(identical(other.profileId, profileId) || other.profileId == profileId)&&(identical(other.bio, bio) || other.bio == bio)&&const DeepCollectionEquality().equals(other._specialties, _specialties)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.profile, profile) || other.profile == profile));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Stylist&&(identical(other.id, id) || other.id == id)&&(identical(other.profileId, profileId) || other.profileId == profileId)&&(identical(other.salonId, salonId) || other.salonId == salonId)&&(identical(other.bio, bio) || other.bio == bio)&&const DeepCollectionEquality().equals(other._specialties, _specialties)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.profile, profile) || other.profile == profile));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,profileId,bio,const DeepCollectionEquality().hash(_specialties),rating,isAvailable,profile);
+int get hashCode => Object.hash(runtimeType,id,profileId,salonId,bio,const DeepCollectionEquality().hash(_specialties),rating,isAvailable,profile);
 
 @override
 String toString() {
-  return 'Stylist(id: $id, profileId: $profileId, bio: $bio, specialties: $specialties, rating: $rating, isAvailable: $isAvailable, profile: $profile)';
+  return 'Stylist(id: $id, profileId: $profileId, salonId: $salonId, bio: $bio, specialties: $specialties, rating: $rating, isAvailable: $isAvailable, profile: $profile)';
 }
 
 
@@ -277,7 +279,7 @@ abstract mixin class _$StylistCopyWith<$Res> implements $StylistCopyWith<$Res> {
   factory _$StylistCopyWith(_Stylist value, $Res Function(_Stylist) _then) = __$StylistCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@JsonKey(name: 'profile_id') String profileId, String? bio, List<String> specialties, double rating,@JsonKey(name: 'is_available') bool isAvailable, Profile? profile
+ int id,@JsonKey(name: 'profile_id') String profileId,@JsonKey(name: 'salon_id') int? salonId, String? bio, List<String> specialties, double rating,@JsonKey(name: 'is_available') bool isAvailable, Profile? profile
 });
 
 
@@ -294,11 +296,12 @@ class __$StylistCopyWithImpl<$Res>
 
 /// Create a copy of Stylist
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? profileId = null,Object? bio = freezed,Object? specialties = null,Object? rating = null,Object? isAvailable = null,Object? profile = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? profileId = null,Object? salonId = freezed,Object? bio = freezed,Object? specialties = null,Object? rating = null,Object? isAvailable = null,Object? profile = freezed,}) {
   return _then(_Stylist(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,profileId: null == profileId ? _self.profileId : profileId // ignore: cast_nullable_to_non_nullable
-as String,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String,salonId: freezed == salonId ? _self.salonId : salonId // ignore: cast_nullable_to_non_nullable
+as int?,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
 as String?,specialties: null == specialties ? _self._specialties : specialties // ignore: cast_nullable_to_non_nullable
 as List<String>,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
 as double,isAvailable: null == isAvailable ? _self.isAvailable : isAvailable // ignore: cast_nullable_to_non_nullable
