@@ -1,3 +1,4 @@
+import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthException;
 
 import '../exceptions.dart';
@@ -23,7 +24,7 @@ class AuthRepository {
         data: {'full_name': fullName},
       );
       return response;
-    } on AuthException catch (e) {
+    } on supabase.AuthException catch (e) {
       throw AuthException(e.message);
     } catch (e) {
       throw AuthException('An unexpected error occurred during sign up.');
@@ -39,7 +40,7 @@ class AuthRepository {
         email: email,
         password: password,
       );
-    } on AuthException catch (e) {
+    } on supabase.AuthException catch (e) {
       throw AuthException(e.message);
     } catch (e) {
       throw AuthException('An unexpected error occurred during sign in.');
@@ -49,7 +50,7 @@ class AuthRepository {
   Future<void> signOut() async {
     try {
       await _supabase.auth.signOut();
-    } on AuthException catch (e) {
+    } on supabase.AuthException catch (e) {
       throw AuthException(e.message);
     } catch (e) {
       throw AuthException('An unexpected error occurred during sign out.');

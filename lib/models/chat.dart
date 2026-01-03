@@ -7,6 +7,7 @@ part 'chat.g.dart';
 
 @freezed
 abstract class ChatRoom with _$ChatRoom {
+  @JsonSerializable(explicitToJson: true)
   const factory ChatRoom({
     required int id,
     @JsonKey(name: 'customer_id') required String customerId,
@@ -22,6 +23,7 @@ abstract class ChatRoom with _$ChatRoom {
 
 @freezed
 abstract class ChatMessage with _$ChatMessage {
+  @JsonSerializable(explicitToJson: true)
   const factory ChatMessage({
     required int id,
     @JsonKey(name: 'room_id') required int roomId,

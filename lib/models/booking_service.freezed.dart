@@ -236,8 +236,8 @@ return $default(_that.id,_that.bookingId,_that.serviceId,_that.stylistId,_that.p
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(explicitToJson: true)
 class _BookingService implements BookingService {
   const _BookingService({required this.id, @JsonKey(name: 'booking_id') required this.bookingId, @JsonKey(name: 'service_id') required this.serviceId, @JsonKey(name: 'stylist_id') this.stylistId, required this.price, this.service, this.stylist});
   factory _BookingService.fromJson(Map<String, dynamic> json) => _$BookingServiceFromJson(json);

@@ -28,6 +28,6 @@ Map<String, dynamic> _$BookingServiceToJson(_BookingService instance) =>
       'service_id': instance.serviceId,
       'stylist_id': instance.stylistId,
       'price': instance.price,
-      'service': instance.service,
-      'stylist': instance.stylist,
+      'service': instance.service?.toJson(),
+      'stylist': instance.stylist?.toJson(),
     };

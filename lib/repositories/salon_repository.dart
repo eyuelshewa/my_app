@@ -39,7 +39,9 @@ class SalonRepository {
       return (response as List).map((json) => Salon.fromJson(json)).toList();
     } on PostgrestException catch (e) {
       throw SalonRepositoryException('Failed to get salons: ${e.message}');
-    } catch (e) {
+    } catch (e, stack) {
+      print('DEBUG ERROR: $e');
+      print('DEBUG STACK: $stack');
       throw SalonRepositoryException('An unexpected error occurred while getting salons.');
     }
   }

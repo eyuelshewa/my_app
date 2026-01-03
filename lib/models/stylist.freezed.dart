@@ -225,8 +225,8 @@ return $default(_that.id,_that.profileId,_that.salonId,_that.bio,_that.specialti
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(explicitToJson: true)
 class _Stylist implements Stylist {
   const _Stylist({required this.id, @JsonKey(name: 'profile_id') required this.profileId, @JsonKey(name: 'salon_id') this.salonId, this.bio, final  List<String> specialties = const [], this.rating = 0.0, @JsonKey(name: 'is_available') this.isAvailable = true, this.profile}): _specialties = specialties;
   factory _Stylist.fromJson(Map<String, dynamic> json) => _$StylistFromJson(json);

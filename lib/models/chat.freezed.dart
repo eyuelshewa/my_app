@@ -248,8 +248,8 @@ return $default(_that.id,_that.customerId,_that.salonId,_that.createdAt,_that.cu
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(explicitToJson: true)
 class _ChatRoom implements ChatRoom {
   const _ChatRoom({required this.id, @JsonKey(name: 'customer_id') required this.customerId, @JsonKey(name: 'salon_id') required this.salonId, @JsonKey(name: 'created_at') this.createdAt, this.customer, this.salon, this.lastMessage});
   factory _ChatRoom.fromJson(Map<String, dynamic> json) => _$ChatRoomFromJson(json);
@@ -564,8 +564,8 @@ return $default(_that.id,_that.roomId,_that.senderId,_that.content,_that.imageUr
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(explicitToJson: true)
 class _ChatMessage implements ChatMessage {
   const _ChatMessage({required this.id, @JsonKey(name: 'room_id') required this.roomId, @JsonKey(name: 'sender_id') required this.senderId, this.content, @JsonKey(name: 'image_url') this.imageUrl, @JsonKey(name: 'created_at') this.createdAt});
   factory _ChatMessage.fromJson(Map<String, dynamic> json) => _$ChatMessageFromJson(json);

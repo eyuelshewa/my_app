@@ -36,6 +36,6 @@ Map<String, dynamic> _$BookingToJson(_Booking instance) => <String, dynamic>{
   'booking_fee': instance.bookingFee,
   'promo_code': instance.promoCode,
   'notes': instance.notes,
-  'salon': instance.salon,
-  'services': instance.services,
+  'salon': instance.salon?.toJson(),
+  'services': instance.services.map((e) => e.toJson()).toList(),
 };

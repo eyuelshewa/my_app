@@ -29,5 +29,5 @@ Map<String, dynamic> _$ReviewToJson(_Review instance) => <String, dynamic>{
   'rating': instance.rating,
   'comment': instance.comment,
   'created_at': instance.createdAt?.toIso8601String(),
-  'customer': instance.customer,
+  'customer': instance.customer?.toJson(),
 };

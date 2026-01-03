@@ -31,5 +31,5 @@ Map<String, dynamic> _$StylistToJson(_Stylist instance) => <String, dynamic>{
   'specialties': instance.specialties,
   'rating': instance.rating,
   'is_available': instance.isAvailable,
-  'profile': instance.profile,
+  'profile': instance.profile?.toJson(),
 };

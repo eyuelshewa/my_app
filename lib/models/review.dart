@@ -6,6 +6,7 @@ part 'review.g.dart';
 
 @freezed
 abstract class Review with _$Review {
+  @JsonSerializable(explicitToJson: true)
   const factory Review({
     required int id,
     @JsonKey(name: 'booking_id') required int bookingId,

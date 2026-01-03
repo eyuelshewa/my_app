@@ -7,6 +7,7 @@ part 'booking.g.dart';
 
 @freezed
 abstract class Booking with _$Booking {
+  @JsonSerializable(explicitToJson: true)
   const factory Booking({
     required int id,
     @JsonKey(name: 'customer_id') required String customerId,

@@ -225,8 +225,8 @@ return $default(_that.id,_that.bookingId,_that.customerId,_that.salonId,_that.ra
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(explicitToJson: true)
 class _Review implements Review {
   const _Review({required this.id, @JsonKey(name: 'booking_id') required this.bookingId, @JsonKey(name: 'customer_id') required this.customerId, @JsonKey(name: 'salon_id') required this.salonId, required this.rating, this.comment, @JsonKey(name: 'created_at') this.createdAt, this.customer});
   factory _Review.fromJson(Map<String, dynamic> json) => _$ReviewFromJson(json);

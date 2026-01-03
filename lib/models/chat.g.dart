@@ -29,9 +29,9 @@ Map<String, dynamic> _$ChatRoomToJson(_ChatRoom instance) => <String, dynamic>{
   'customer_id': instance.customerId,
   'salon_id': instance.salonId,
   'created_at': instance.createdAt?.toIso8601String(),
-  'customer': instance.customer,
-  'salon': instance.salon,
-  'lastMessage': instance.lastMessage,
+  'customer': instance.customer?.toJson(),
+  'salon': instance.salon?.toJson(),
+  'lastMessage': instance.lastMessage?.toJson(),
 };
 
 _ChatMessage _$ChatMessageFromJson(Map<String, dynamic> json) => _ChatMessage(

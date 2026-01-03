@@ -6,6 +6,7 @@ part 'stylist.g.dart';
 
 @freezed
 abstract class Stylist with _$Stylist {
+  @JsonSerializable(explicitToJson: true)
   const factory Stylist({
     required int id,
     @JsonKey(name: 'profile_id') required String profileId,

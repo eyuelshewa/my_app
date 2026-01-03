@@ -228,8 +228,8 @@ return $default(_that.id,_that.customerId,_that.salonId,_that.appointmentTime,_t
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(explicitToJson: true)
 class _Booking implements Booking {
   const _Booking({required this.id, @JsonKey(name: 'customer_id') required this.customerId, @JsonKey(name: 'salon_id') required this.salonId, @JsonKey(name: 'appointment_time') required this.appointmentTime, this.status = 'pending', @JsonKey(name: 'total_price') required this.totalPrice, @JsonKey(name: 'booking_fee') this.bookingFee = 0.0, @JsonKey(name: 'promo_code') this.promoCode, this.notes, this.salon, final  List<BookingService> services = const []}): _services = services;
   factory _Booking.fromJson(Map<String, dynamic> json) => _$BookingFromJson(json);
