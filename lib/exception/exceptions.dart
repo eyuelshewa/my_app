@@ -8,21 +8,21 @@ class AppException implements Exception {
 }
 
 class AuthException extends AppException {
-  AuthException(String message) : super(message);
+  AuthException(super.message);
 }
 
 class SalonRepositoryException extends AppException {
-  SalonRepositoryException(String message) : super(message);
+  SalonRepositoryException(super.message);
 }
 
 class BookingException extends AppException {
-  BookingException(String message) : super(message);
+  BookingException(super.message);
 }
 
 class NetworkException extends AppException {
-  NetworkException(String message) : super(message);
+  NetworkException(super.message);
 }
 
 class ValidationException extends AppException {
-  ValidationException(String message) : super(message);
+  ValidationException(super.message);
 }

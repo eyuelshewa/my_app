@@ -8,11 +8,17 @@ Future<void> main() async {
 
   await Supabase.initialize(
     url: 'https://erkejpkpooqssuvrvyng.supabase.co',
-    anonKey: 'sb_publishable_YtmfEwYLf3J_Bj2tc04f0Q_ODvHBEme',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVya2VqcGtwb29xc3N1dnJ2eW5nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyNDUyNTcsImV4cCI6MjA4MjgyMTI1N30.yZ_ALpp-J0WkyZKGM2M-XXK5_C64eGUqyInEGzs3sX4',
+    authOptions: const FlutterAuthClientOptions(
+      authFlowType: AuthFlowType.pkce,
+    ),
   );
 
   runApp(const ProviderScope(child: MyApp()));
 }
+
+final supabase = Supabase.instance.client;
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

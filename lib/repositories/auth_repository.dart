@@ -1,7 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthException;
 
-import '../exceptions.dart';
+import '../exception/exceptions.dart';
 
 class AuthRepository {
   final SupabaseClient _supabase;

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:my_app/exceptions.dart';
+import 'package:my_app/exception/exceptions.dart';
 
 void main() {
   group('AppException Tests', () {

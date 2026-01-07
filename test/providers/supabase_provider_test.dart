@@ -3,7 +3,6 @@ import 'package:riverpod/riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:my_app/providers/supabase_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../test_helpers.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -24,7 +23,7 @@ void main() {
       addTearDown(container.dispose);
 
       final client = container.read(supabaseClientProvider);
-      
+
       expect(client, isA<SupabaseClient>());
     });
   });
